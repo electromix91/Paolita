@@ -1,0 +1,109 @@
+#
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Paolita 💗</title>
+<style>
+body {
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#ffd6e5,#fff0f5);
+  color:#923b60;
+  text-align:center;
+}
+.card {
+  background:white;
+  padding:30px 22px;
+  margin:20px;
+  border-radius:25px;
+  max-width:400px;
+  box-shadow:0 8px 30px #d98aa855;
+}
+h1 {color:#df5188;}
+button {
+  border:0;
+  padding:14px 22px;
+  margin:8px;
+  border-radius:30px;
+  background:#e6538a;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+input {margin:15px;max-width:100%;}
+img {
+  max-width:100%;
+  max-height:350px;
+  border-radius:20px;
+  margin-top:20px;
+}
+#resultado {display:none;font-weight:bold;font-size:19px;}
+.heart {
+  position:fixed;
+  bottom:-30px;
+  animation:flotar 4s linear forwards;
+  pointer-events:none;
+}
+@keyframes flotar {
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Para ti, Paolita 💗</h1>
+
+  <p>Hay momentos que no se olvidan, y los que viví contigo son muy especiales para mí.</p>
+
+  <h3>Quiero preguntarte algo...</h3>
+
+  <p>¿Me sigo aferrando a ti o lo intentamos una vez más, Paolita? 🥺</p>
+
+  <p>Yo todavía tengo ganas de luchar por lo bonito que podemos construir juntos.</p>
+
+  <input type="file" accept="image/*" id="foto">
+  <br>
+
+  <button onclick="respuesta()">Tengo una respuesta 💌</button>
+
+  <div id="resultado">
+    <img id="imagen" alt="Nuestra foto">
+    <p>Mi Paolita hermosa 💗</p>
+    <p>Yo sí quisiera intentarlo contigo. Pero quiero que esta vez los dos queramos caminar juntos. ❤️</p>
+  </div>
+</div>
+
+<script>
+function respuesta(){
+  const archivo=document.getElementById("foto").files[0];
+  const resultado=document.getElementById("resultado");
+
+  if(archivo){
+    document.getElementById("imagen").src=
+      URL.createObjectURL(archivo);
+  } else {
+    document.getElementById("imagen").style.display="none";
+  }
+
+  resultado.style.display="block";
+
+  for(let i=0;i<35;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(20+Math.random()*25)+"px";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+</script>
+</body>
+</html>
